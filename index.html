@@ -1,0 +1,1468 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#1d4ed8" />
+  <link rel="manifest" href="/manifest.json" />
+  <title>GAMEX (GE) - متجر الشحن والبطاقات الرقمية</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@500;600;700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      min-height: 100vh;
+      width: 100%;
+      background-color: #cbdcf5;
+      color: #0f172a;
+      font-family: 'Cairo', system-ui, -apple-system, 'Segoe UI', Tahoma, Arial, sans-serif;
+      direction: rtl;
+      overflow-x: hidden;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    :root {
+      --bg-shell: #eaf1fb;
+      --bg-card: #ffffff;
+      --bg-soft: #dfebfa;
+      --bg-input: #f8fafc;
+      --text-main: #0f172a;
+      --text-sub: #1e293b;
+      --text-muted: #64748b;
+      --border: #c5daf5;
+
+      --blue: #1d4ed8;
+      --blue-bright: #2563eb;
+      --blue-soft: #eff6ff;
+      --blue-border: #93c5fd;
+
+      --mauve: #7e22ce;
+      --mauve-bright: #9333ea;
+      --mauve-soft: #faf5ff;
+      --mauve-border: #d8b4fe;
+
+      --accent: #1d4ed8;
+      --accent-bright: #2563eb;
+      --accent-soft: #eff6ff;
+      --accent-border: #93c5fd;
+      --accent-grad: linear-gradient(135deg, #3b82f6 0%, #1d4ed8 55%, #1e3a8a 100%);
+
+      --green: #059669;
+      --green-soft: #ecfdf5;
+      --amber: #d97706;
+      --amber-soft: #fffbeb;
+      --red: #e11d48;
+      --red-soft: #fff1f2;
+      --shadow: 0 14px 32px rgba(15, 23, 42, 0.08), 0 2px 6px rgba(15, 23, 42, 0.04);
+      --nav-bg: rgba(255, 255, 255, 0.94);
+    }
+
+    body.dark {
+      background-color: #020617;
+      color: #f8fafc;
+      --bg-shell: #050a14;
+      --bg-card: #0f172a;
+      --bg-soft: #17223b;
+      --bg-input: #111b2e;
+      --text-main: #f8fafc;
+      --text-sub: #cbd5e1;
+      --text-muted: #94a3b8;
+      --border: #243452;
+      --blue: #2563eb;
+      --blue-bright: #60a5fa;
+      --blue-soft: rgba(37, 99, 235, 0.18);
+      --blue-border: rgba(96, 165, 250, 0.45);
+      --mauve: #9333ea;
+      --mauve-bright: #c084fc;
+      --mauve-soft: rgba(147, 51, 234, 0.22);
+      --mauve-border: rgba(192, 132, 252, 0.48);
+      --green: #10b981;
+      --green-soft: rgba(16, 185, 129, 0.16);
+      --amber: #f59e0b;
+      --amber-soft: rgba(245, 158, 11, 0.16);
+      --red: #fb7185;
+      --red-soft: rgba(244, 63, 94, 0.16);
+      --shadow: 0 16px 38px rgba(0, 0, 0, 0.6), 0 2px 8px rgba(0, 0, 0, 0.35);
+      --nav-bg: rgba(15, 23, 42, 0.94);
+    }
+
+    body.libyana-mode {
+      --accent: #7e22ce;
+      --accent-bright: #9333ea;
+      --accent-soft: #faf5ff;
+      --accent-border: #d8b4fe;
+      --accent-grad: linear-gradient(135deg, #a855f7 0%, #7e22ce 55%, #581c87 100%);
+    }
+    body.dark.libyana-mode {
+      --accent: #9333ea;
+      --accent-bright: #c084fc;
+      --accent-soft: rgba(147, 51, 234, 0.24);
+      --accent-border: rgba(192, 132, 252, 0.48);
+    }
+
+    @keyframes modalSlideUp {
+      from { opacity: 0; transform: translateY(22px) scale(0.985); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    @keyframes fadeToast {
+      from { opacity: 0; transform: translate(-50%, -10px); }
+      to { opacity: 1; transform: translate(-50%, 0); }
+    }
+
+    #app {
+      width: 100%;
+      max-width: 480px;
+      min-height: 100vh;
+      margin: 0 auto;
+      background-color: var(--bg-shell);
+      background-image: radial-gradient(circle at top right, rgba(37, 99, 235, 0.08), transparent 45%),
+                        radial-gradient(circle at bottom left, rgba(126, 34, 206, 0.07), transparent 45%);
+      color: var(--text-main);
+      box-shadow: 0 0 80px rgba(15, 23, 42, 0.2);
+      display: flex;
+      flex-direction: column;
+      position: relative;
+    }
+    body.dark #app {
+      background-image: radial-gradient(circle at top right, rgba(59, 130, 246, 0.12), transparent 45%),
+                        radial-gradient(circle at bottom left, rgba(168, 85, 247, 0.11), transparent 45%);
+    }
+
+    #err-banner {
+      display: none;
+      background: #e11d48;
+      color: #ffffff;
+      padding: 10px 14px;
+      font-size: 12px;
+      font-weight: 800;
+      text-align: center;
+      z-index: 9999;
+    }
+
+    .row { display: flex; align-items: center; }
+    .between { justify-content: space-between; }
+    .center { justify-content: center; }
+    .col { display: flex; flex-direction: column; }
+    .wrap { flex-wrap: wrap; }
+    .flex1 { flex: 1; }
+    .g1 { gap: 4px; }
+    .g2 { gap: 8px; }
+    .g3 { gap: 12px; }
+    .w100 { width: 100%; }
+    .tc { text-align: center; }
+    .xs { font-size: 11px; }
+    .sm { font-size: 13px; }
+    .md { font-size: 15px; }
+    .lg { font-size: 18px; }
+    .xl { font-size: 22px; }
+    .bold { font-weight: 700; }
+    .black { font-weight: 900; }
+    .mt1 { margin-top: 4px; }
+    .mt2 { margin-top: 8px; }
+    .mt3 { margin-top: 12px; }
+    .mt4 { margin-top: 16px; }
+    .mb1 { margin-bottom: 4px; }
+    .mb2 { margin-bottom: 8px; }
+    .mb3 { margin-bottom: 12px; }
+    .mb4 { margin-bottom: 16px; }
+    .p3 { padding: 12px; }
+    .p4 { padding: 16px; }
+    .p5 { padding: 20px; }
+
+    .card {
+      background: var(--bg-card);
+      border: 1.5px solid var(--border);
+      border-radius: 24px;
+      padding: 15px;
+      box-shadow: var(--shadow);
+      position: relative;
+    }
+    .card-soft {
+      background: var(--bg-soft);
+      border: 1.5px solid var(--border);
+      border-radius: 16px;
+      padding: 10px 12px;
+    }
+
+    .desc-box {
+      background: var(--bg-soft);
+      border: 1px solid var(--border);
+      border-right: 4px solid var(--accent-bright);
+      border-radius: 15px;
+      padding: 11px 13px;
+      line-height: 1.65;
+      font-size: 12px;
+      color: var(--text-sub);
+    }
+
+    .wallet-card-main {
+      background: linear-gradient(135deg, #ffffff 0%, #eff6ff 52%, #dbeafe 100%);
+      border: 1.5px solid #93c5fd;
+      border-radius: 24px;
+      padding: 18px;
+      color: #0f172a;
+      box-shadow: 0 14px 28px rgba(37, 99, 235, 0.16);
+      position: relative;
+      overflow: hidden;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    body.dark .wallet-card-main {
+      background: linear-gradient(135deg, #172554 0%, #1e3a8a 58%, #2563eb 100%);
+      border-color: #60a5fa;
+      color: #ffffff;
+    }
+
+    .wallet-card-libyana {
+      background: linear-gradient(135deg, #6b21a8 0%, #7e22ce 50%, #9333ea 100%);
+      border: 1.5px solid #e9d5ff;
+      border-radius: 24px;
+      padding: 18px;
+      color: #ffffff;
+      box-shadow: 0 14px 28px rgba(126, 34, 206, 0.28);
+      position: relative;
+      overflow: hidden;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .swipe-wallet-bar {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+      padding: 5px;
+      border-radius: 18px;
+      background: var(--bg-soft);
+      border: 1.5px solid var(--border);
+      touch-action: pan-y;
+      user-select: none;
+    }
+    .swipe-opt {
+      padding: 9px 10px;
+      border-radius: 13px;
+      border: 1.5px solid transparent;
+      background: transparent;
+      font-family: inherit;
+      font-size: 11px;
+      font-weight: 900;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: all 0.18s ease;
+      color: var(--text-muted);
+    }
+    .swipe-opt.on-main {
+      background: linear-gradient(135deg, #2563eb, #1d4ed8);
+      color: #ffffff;
+      border-color: #93c5fd;
+      box-shadow: 0 6px 14px rgba(29, 78, 216, 0.28);
+    }
+    .swipe-opt.on-lib {
+      background: linear-gradient(135deg, #9333ea, #7e22ce);
+      color: #ffffff;
+      border-color: #e9d5ff;
+      box-shadow: 0 6px 14px rgba(126, 34, 206, 0.3);
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 11px 15px;
+      border-radius: 15px;
+      border: none;
+      font-size: 12px;
+      font-weight: 800;
+      cursor: pointer;
+      text-decoration: none;
+      font-family: inherit;
+      transition: transform 0.14s ease, opacity 0.14s ease, box-shadow 0.14s ease;
+    }
+    .btn:active { transform: scale(0.97); }
+    .btn-primary { background: var(--accent-grad); color: #ffffff; box-shadow: 0 6px 16px rgba(29, 78, 216, 0.25); }
+    body.libyana-mode .btn-primary { box-shadow: 0 6px 16px rgba(126, 34, 206, 0.28); }
+    .btn-blue { background: linear-gradient(135deg, #3b82f6, #1d4ed8); color: #ffffff; box-shadow: 0 5px 14px rgba(29, 78, 216, 0.22); }
+    .btn-mauve { background: linear-gradient(135deg, #a855f7, #7e22ce); color: #ffffff; box-shadow: 0 5px 14px rgba(126, 34, 206, 0.24); }
+    .btn-white-blue { background: #ffffff; color: #1d4ed8; border: 1.5px solid #93c5fd; }
+    .btn-sec { background: var(--bg-soft); color: var(--text-main); border: 1.5px solid var(--border); }
+    .btn-green { background: linear-gradient(135deg, #10b981, #059669); color: #ffffff; box-shadow: 0 5px 14px rgba(5, 150, 105, 0.22); }
+    .btn-amber { background: linear-gradient(135deg, #fbbf24, #f59e0b); color: #0f172a; }
+    .btn-red { background: var(--red-soft); color: var(--red); border: 1.5px solid rgba(225, 29, 72, 0.3); }
+    .btn-maint {
+      background: linear-gradient(135deg, #dc2626, #b91c1c);
+      color: #ffffff;
+      border: 1px solid rgba(254, 202, 202, 0.35);
+      box-shadow: 0 6px 15px rgba(220, 38, 38, 0.28);
+    }
+    .btn-sm { padding: 7px 11px; font-size: 11px; border-radius: 12px; }
+
+    .link-btn {
+      background: none;
+      border: none;
+      color: var(--accent-bright);
+      font-size: 12px;
+      font-weight: 800;
+      cursor: pointer;
+      font-family: inherit;
+      padding: 2px 0;
+    }
+
+    .channel-icon-btn {
+      height: 46px;
+      border-radius: 15px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      text-decoration: none;
+      transition: transform 0.15s ease;
+    }
+    .channel-icon-btn:active { transform: scale(0.96); }
+    .channel-wa {
+      background: linear-gradient(135deg, #25D366, #128C7E);
+      color: #ffffff;
+      box-shadow: 0 6px 16px rgba(37, 211, 102, 0.25);
+    }
+    .channel-tg {
+      background: linear-gradient(135deg, #2AABEE, #229ED9);
+      color: #ffffff;
+      box-shadow: 0 6px 16px rgba(34, 158, 217, 0.25);
+    }
+
+    .icon-btn {
+      width: 35px;
+      height: 35px;
+      border-radius: 12px;
+      border: 1.5px solid var(--border);
+      background: var(--bg-card);
+      color: var(--text-main);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      position: relative;
+      font-size: 13px;
+      box-shadow: 0 4px 10px rgba(15, 23, 42, 0.05);
+      transition: transform 0.14s ease;
+    }
+    .icon-btn:active { transform: scale(0.94); }
+
+    .field { display: flex; flex-direction: column; gap: 5px; margin-bottom: 12px; }
+    .label { font-size: 12px; font-weight: 800; color: var(--text-sub); }
+    .input, .select, .textarea {
+      width: 100%;
+      padding: 11px 13px;
+      border-radius: 15px;
+      border: 1.5px solid var(--border);
+      background: var(--bg-input);
+      color: var(--text-main);
+      font-size: 13px;
+      font-weight: 600;
+      font-family: inherit;
+      outline: none;
+      transition: border-color 0.16s ease, box-shadow 0.16s ease;
+    }
+    .input:focus, .select:focus, .textarea:focus {
+      border-color: var(--accent-bright);
+      box-shadow: 0 0 0 3px var(--accent-soft);
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 10px;
+      font-weight: 800;
+    }
+    .b-blue { background: var(--blue-soft); color: var(--blue-bright); border: 1px solid var(--blue-border); }
+    .b-mauve { background: var(--mauve-soft); color: var(--mauve-bright); border: 1px solid var(--mauve-border); }
+    .b-green { background: var(--green-soft); color: var(--green); }
+    .b-amber { background: var(--amber-soft); color: var(--amber); }
+    .b-red { background: var(--red-soft); color: var(--red); border: 1px solid rgba(225, 29, 72, 0.35); }
+
+    .discount-pill {
+      background: linear-gradient(135deg, #f43f5e, #e11d48);
+      color: #ffffff;
+      font-size: 10px;
+      font-weight: 900;
+      padding: 3px 9px;
+      border-radius: 999px;
+      box-shadow: 0 4px 10px rgba(225, 29, 72, 0.28);
+      display: inline-flex;
+      align-items: center;
+    }
+
+    .maint-pill {
+      background: linear-gradient(135deg, #ef4444, #b91c1c);
+      color: #ffffff;
+      font-size: 10px;
+      font-weight: 900;
+      padding: 3px 9px;
+      border-radius: 999px;
+      box-shadow: 0 4px 12px rgba(220, 38, 38, 0.35);
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .old-price {
+      text-decoration: line-through;
+      opacity: 0.65;
+      font-size: 9px;
+      font-weight: 700;
+      margin-left: 3px;
+    }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: var(--nav-bg);
+      backdrop-filter: blur(24px);
+      -webkit-backdrop-filter: blur(24px);
+      border-bottom: 1.5px solid var(--border);
+      padding: 10px 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      box-shadow: 0 10px 24px rgba(15, 23, 42, 0.06);
+    }
+
+    .wallets-pair {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      background: var(--bg-soft);
+      padding: 3px;
+      border-radius: 17px;
+      border: 1.5px solid var(--border);
+      touch-action: pan-y;
+      user-select: none;
+    }
+
+    .w-slot-btn {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      padding: 5px 9px;
+      border-radius: 13px;
+      border: 1.5px solid transparent;
+      background: transparent;
+      cursor: pointer;
+      font-family: inherit;
+      line-height: 1.15;
+      transition: all 0.18s ease;
+    }
+    .w-slot-btn:active { transform: scale(0.95); }
+
+    .w-slot-btn.main-slot { color: var(--blue-bright); }
+    .w-slot-btn.main-slot.active-w {
+      background: linear-gradient(135deg, #3b82f6, #1d4ed8);
+      color: #ffffff;
+      border-color: #93c5fd;
+      box-shadow: 0 5px 14px rgba(29, 78, 216, 0.3);
+    }
+
+    .w-slot-btn.lib-slot { color: var(--mauve-bright); }
+    .w-slot-btn.lib-slot.active-w {
+      background: linear-gradient(135deg, #a855f7, #7e22ce);
+      color: #ffffff;
+      border-color: #e9d5ff;
+      box-shadow: 0 5px 14px rgba(126, 34, 206, 0.32);
+    }
+
+    .w-slot-tag { font-size: 9px; font-weight: 800; opacity: 0.9; }
+    .w-slot-val { font-size: 11px; font-weight: 900; }
+
+    .main-area {
+      flex: 1;
+      padding: 14px;
+      padding-bottom: 110px;
+    }
+
+    .bottom-nav-wrap {
+      position: fixed;
+      bottom: 12px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: calc(100% - 22px);
+      max-width: 458px;
+      z-index: 40;
+    }
+    .bottom-nav {
+      background: var(--nav-bg);
+      backdrop-filter: blur(24px);
+      -webkit-backdrop-filter: blur(24px);
+      border: 1.5px solid var(--border);
+      border-radius: 25px;
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      padding: 6px 6px 7px;
+      box-shadow: 0 16px 36px rgba(15, 23, 42, 0.18), 0 0 0 1px rgba(255, 255, 255, 0.5) inset;
+      align-items: center;
+    }
+    body.dark .bottom-nav {
+      box-shadow: 0 18px 42px rgba(0, 0, 0, 0.7), 0 0 0 1px rgba(148, 163, 184, 0.1) inset;
+    }
+    .nav-btn {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      background: none;
+      border: none;
+      color: var(--text-muted);
+      font-size: 10px;
+      font-weight: 800;
+      cursor: pointer;
+      padding: 4px 2px;
+      font-family: inherit;
+      position: relative;
+      border-radius: 17px;
+      transition: color 0.18s ease, transform 0.15s ease, background 0.18s ease;
+    }
+    .nav-btn:active { transform: scale(0.93); }
+    .nav-btn.active { color: var(--accent-bright); background: var(--accent-soft); }
+    .nav-ico {
+      width: 39px;
+      height: 30px;
+      border-radius: 13px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .nav-btn.active .nav-ico {
+      background: var(--accent-grad);
+      color: #ffffff;
+      transform: translateY(-2px);
+      box-shadow: 0 6px 15px rgba(29, 78, 216, 0.36);
+    }
+    body.libyana-mode .nav-btn.active .nav-ico { box-shadow: 0 6px 15px rgba(126, 34, 206, 0.38); }
+    .nav-btn.z-center .nav-ico {
+      background: linear-gradient(135deg, #1e293b, #0f172a);
+      color: #ffffff;
+      border: 1.5px solid rgba(148, 163, 184, 0.45);
+      font-weight: 900;
+      font-size: 14px;
+    }
+    .nav-btn.z-center.active .nav-ico {
+      background: linear-gradient(135deg, #2563eb, #7e22ce);
+      border-color: #ffffff;
+      box-shadow: 0 8px 20px rgba(126, 34, 206, 0.42);
+    }
+
+    .welcome-banner {
+      background: var(--bg-card);
+      border: 1.5px solid var(--border);
+      border-radius: 24px;
+      padding: 13px 15px;
+      box-shadow: var(--shadow);
+    }
+    .search-box { position: relative; display: flex; align-items: center; }
+    .search-box svg { position: absolute; right: 13px; color: var(--text-muted); pointer-events: none; }
+    .search-box input { padding-right: 38px; background: var(--bg-card); border-radius: 17px; box-shadow: var(--shadow); }
+
+    .slider-box {
+      position: relative;
+      width: 100%;
+      height: 295px;
+      border-radius: 28px;
+      overflow: hidden;
+      box-shadow: 0 18px 42px rgba(15, 23, 42, 0.22);
+      border: 2px solid var(--border);
+      user-select: none;
+      background: linear-gradient(135deg, #1d4ed8, #3b82f6);
+    }
+    .slider-slide {
+      width: 100%;
+      height: 100%;
+      padding: 20px;
+      color: #ffffff;
+      position: relative;
+      background-size: cover;
+      background-position: center;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .slider-slide.has-photo { background-size: cover; background-position: center; background-color: #0f172a; }
+    .slider-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(15, 23, 42, 0.8) 0%, rgba(15, 23, 42, 0.14) 55%, rgba(15, 23, 42, 0.25) 100%);
+      z-index: 1;
+      pointer-events: none;
+    }
+    .slider-overlay.no-img { background: linear-gradient(125deg, rgba(29, 78, 216, 0.95), rgba(37, 99, 235, 0.84)); }
+    .slider-overlay.z-ov { background: linear-gradient(to top, rgba(15, 23, 42, 0.82) 0%, rgba(126, 34, 206, 0.24) 60%, rgba(30, 58, 138, 0.28) 100%); }
+    .slider-body { position: relative; z-index: 2; height: 100%; display: flex; flex-direction: column; justify-content: space-between; }
+    .order-now-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 10px 20px;
+      border-radius: 15px;
+      background: #ffffff;
+      color: #0f172a;
+      font-size: 12px;
+      font-weight: 900;
+      text-decoration: none;
+      box-shadow: 0 10px 22px rgba(0, 0, 0, 0.36);
+      transition: transform 0.14s ease;
+    }
+    .order-now-btn:active { transform: scale(0.96); }
+    .slider-dots { position: absolute; bottom: 10px; left: 50%; transform: translateX(-50%); display: flex; gap: 6px; z-index: 3; }
+    .s-dot { width: 8px; height: 8px; border-radius: 99px; background: rgba(255, 255, 255, 0.5); border: none; cursor: pointer; }
+    .s-dot.active { width: 24px; background: #ffffff; }
+
+    .prod-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+    .prod-card {
+      background: var(--bg-card);
+      border: 1.5px solid var(--border);
+      border-radius: 24px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      cursor: pointer;
+      box-shadow: var(--shadow);
+      transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+    }
+    .prod-card:hover { border-color: var(--accent-bright); box-shadow: 0 16px 32px rgba(29, 78, 216, 0.16); }
+    .prod-card:active { transform: scale(0.975); }
+    .prod-card.in-maint { border: 2px solid #ef4444; box-shadow: 0 0 0 2px rgba(239, 68, 68, 0.2), 0 12px 28px rgba(220, 38, 38, 0.22); }
+    body.dark .prod-card.in-maint { border-color: #f87171; box-shadow: 0 0 0 2px rgba(248, 113, 113, 0.24), 0 14px 32px rgba(220, 38, 38, 0.32); }
+
+    .prod-img {
+      width: 100%;
+      height: 130px;
+      background: linear-gradient(135deg, #1e40af 0%, #3b82f6 100%);
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+    .prod-img::after { content: ''; position: absolute; inset: 0; background: linear-gradient(to top, rgba(15, 23, 42, 0.38), transparent 55%); pointer-events: none; }
+    .prod-img img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.25s ease; }
+    .prod-card:hover .prod-img img { transform: scale(1.04); }
+    .prod-cat-chip { position: absolute; bottom: 7px; right: 8px; z-index: 2; background: rgba(15, 23, 42, 0.8); backdrop-filter: blur(6px); color: #ffffff; font-size: 9px; font-weight: 800; padding: 2px 8px; border-radius: 9px; }
+
+    .active-price-box {
+      margin-top: 9px;
+      padding: 8px 10px;
+      border-radius: 14px;
+      border: 1.5px solid var(--accent-border);
+      background: var(--accent-soft);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 4px;
+    }
+    .active-price-lbl { font-size: 9px; font-weight: 800; color: var(--accent-bright); }
+    .active-price-num { font-size: 12px; font-weight: 900; color: var(--text-main); }
+    .sec-price-mini { margin-top: 4px; font-size: 10px; font-weight: 700; color: var(--text-muted); text-align: center; }
+
+    .subcat-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 9px; }
+    .subcat-tile { background: var(--bg-card); border: 1.5px solid var(--border); border-radius: 17px; padding: 7px; display: flex; flex-direction: column; cursor: pointer; box-shadow: var(--shadow); transition: transform 0.16s ease, border-color 0.16s ease; }
+    .subcat-tile:active { transform: scale(0.96); }
+    .subcat-tile.active-sub { border-color: var(--accent-bright); background: var(--accent-soft); box-shadow: 0 8px 18px rgba(37, 99, 235, 0.16); }
+    .subcat-thumb { width: 100%; aspect-ratio: 1 / 1; border-radius: 13px; overflow: hidden; background: linear-gradient(135deg, #1d4ed8, #3b82f6); display: flex; align-items: center; justify-content: center; position: relative; }
+    .subcat-thumb img { width: 100%; height: 100%; object-fit: cover; }
+    .subcat-ribbon { position: absolute; bottom: 0; left: 0; right: 0; background: rgba(245, 158, 11, 0.95); color: #0f172a; font-size: 8px; font-weight: 900; text-align: center; padding: 2px 4px; letter-spacing: 0.3px; }
+
+    .z-pkg-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 11px; }
+    .z-pkg-box { background: var(--bg-card); border: 1.5px solid var(--border); border-radius: 21px; padding: 10px; display: flex; flex-direction: column; justify-content: space-between; box-shadow: var(--shadow); }
+    .z-pkg-sq-img { width: 100%; aspect-ratio: 1 / 1; border-radius: 16px; overflow: hidden; background: linear-gradient(135deg, #1e3a8a, #7e22ce); display: flex; align-items: center; justify-content: center; position: relative; border: 1px solid var(--border); }
+    .z-pkg-sq-img img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+    .clamp2 { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+    .dual-row { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-top: 9px; }
+    .chip-main { padding: 7px 6px; border-radius: 13px; font-size: 10px; font-weight: 800; text-align: center; background: var(--blue-soft); color: var(--blue-bright); border: 1px solid var(--blue-border); }
+    .chip-main.on { background: linear-gradient(135deg, #3b82f6, #1d4ed8); color: #ffffff; border-color: #93c5fd; box-shadow: 0 4px 10px rgba(29, 78, 216, 0.28); }
+    .chip-lib { padding: 7px 6px; border-radius: 13px; font-size: 10px; font-weight: 800; text-align: center; background: var(--mauve-soft); color: var(--mauve-bright); border: 1px solid var(--mauve-border); }
+    .chip-lib.on { background: linear-gradient(135deg, #a855f7, #7e22ce); color: #ffffff; border-color: #e9d5ff; box-shadow: 0 4px 10px rgba(126, 34, 206, 0.28); }
+
+    .tabs-bar { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 4px; scrollbar-width: none; }
+    .tabs-bar::-webkit-scrollbar { display: none; }
+    .tab-btn { padding: 8px 14px; border-radius: 14px; border: 1.5px solid var(--border); background: var(--bg-card); color: var(--text-sub); font-size: 11px; font-weight: 800; white-space: nowrap; cursor: pointer; font-family: inherit; transition: all 0.15s ease; }
+    .tab-btn.active { background: var(--accent-grad); color: #ffffff; border-color: transparent; box-shadow: 0 6px 14px rgba(29, 78, 216, 0.26); }
+
+    .modal-bg { position: fixed; inset: 0; background: rgba(2, 6, 23, 0.74); backdrop-filter: blur(6px); z-index: 60; display: flex; align-items: flex-end; justify-content: center; padding: 12px; }
+    @media (min-width: 520px) { .modal-bg { align-items: center; } }
+    .modal-card { width: 100%; max-width: 458px; max-height: 89vh; background: var(--bg-card); color: var(--text-main); border-radius: 26px; border: 1.5px solid var(--border); overflow: hidden; display: flex; flex-direction: column; box-shadow: 0 24px 60px rgba(0, 0, 0, 0.44); animation: modalSlideUp 0.22s cubic-bezier(0.22, 1, 0.36, 1); }
+    .modal-card.maint-modal { background: #141824; color: #f8fafc; border: 2px solid #ef4444; box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.22), 0 24px 60px rgba(0, 0, 0, 0.65); }
+    .modal-body { padding: 16px; overflow-y: auto; }
+
+    .toast { position: fixed; top: 14px; left: 50%; transform: translateX(-50%); z-index: 95; width: calc(100% - 28px); max-width: 430px; padding: 12px 16px; border-radius: 17px; color: #ffffff; font-size: 12px; font-weight: 800; box-shadow: 0 12px 28px rgba(0, 0, 0, 0.25); display: flex; align-items: center; justify-content: space-between; gap: 8px; animation: fadeToast 0.2s ease; }
+    .notif-dot { position: absolute; top: -4px; right: -4px; min-width: 16px; height: 16px; padding: 0 4px; border-radius: 99px; background: #e11d48; color: #ffffff; font-size: 9px; font-weight: 900; display: flex; align-items: center; justify-content: center; }
+    .copy-footer { text-align: center; font-size: 11px; font-weight: 700; color: var(--text-muted); padding: 18px 10px 6px; }
+  </style>
+</head>
+<body>
+  <div id="err-banner"></div>
+  <div id="app"></div>
+  <div id="modals"></div>
+  <div id="toasts"></div>
+
+  <script type="module">
+    import { initializeApp, getApps, deleteApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+    import { getAuth, signInAnonymously, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+    import { getFirestore, doc, setDoc, deleteDoc, collection, onSnapshot } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+    window.onerror = function (msg) {
+      var b = document.getElementById('err-banner');
+      if (b) {
+        b.style.display = 'block';
+        b.textContent = 'تنبيه: ' + msg;
+      }
+    };
+
+    var FIREBASE_CONFIG = {
+      apiKey: "AIzaSyB3JyahSpF3JBuhktc4HP89hg6BLa1EhiA",
+      authDomain: "gamex-43240.firebaseapp.com",
+      projectId: "gamex-43240",
+      storageBucket: "gamex-43240.firebasestorage.app",
+      messagingSenderId: "694926215869",
+      appId: "1:694926215869:web:72acd020cc205c98fb45d4",
+      measurementId: "G-XDLJRQBYMX"
+    };
+
+    (function () {
+      var STORE_KEY = 'gamex_cloud_cache_v5';
+      var FB_CFG_KEY = 'gamex_firebase_custom_config_v3';
+      var ADMIN_PHONE = '0913174146';
+      var ADMIN_PASS = 'CHANGE_THIS_ADMIN_PASSWORD';
+      var SUPPORT_WA = '0923154674';
+      var BINANCE_ID = '1254034669';
+      var RUNPAY_NUM = '218923154674';
+      var LIBYANA_NUM = '0923154674';
+      var FIVE_MIN = 5 * 60 * 1000;
+      var TEN_MIN = 10 * 60 * 1000;
+      var DAY_24H = 24 * 60 * 60 * 1000;
+
+      // ضع رابط الـ Worker والمفتاح السري هنا بعد النشر على Cloudflare
+      var GAMEX_NOTIFY_WORKER_URL = 'PUT_YOUR_CLOUDFLARE_WORKER_URL_HERE';
+      var GAMEX_CLIENT_KEY = 'PUT_THE_SAME_GAMEX_CLIENT_KEY_HERE';
+      var TELEGRAM_CHAT_ID = '8339676885';
+      var sentTelegramKeys = new Set();
+
+      var memStore = {};
+      var swipeTracker = { startX: 0, startY: 0, active: false };
+      var seenOrderIds = new Set();
+      var seenWalletReqIds = new Set();
+      var seenNotifIds = new Set();
+      var seenChatIds = new Set();
+      var baselineReady = { orders: false, walletReqs: false, notifs: false, chats: false };
+
+      if ('serviceWorker' in navigator) {
+        navigator.serviceWorker.register('/sw.js').catch(function () {});
+      }
+
+      function normalizePhone(p) {
+        return String(p || '').replace(/\s+/g, '').trim();
+      }
+
+      function getItem(k) {
+        try { if (window.localStorage) return window.localStorage.getItem(k); } catch (e) {}
+        return memStore[k] || null;
+      }
+
+      function setItem(k, v) {
+        memStore[k] = v;
+        try { if (window.localStorage) window.localStorage.setItem(k, v); } catch (e) {}
+      }
+
+      function getStoreUrl() {
+        try {
+          if (window.location && /^https?:\/\//i.test(window.location.href)) {
+            return window.location.href.split('#')[0];
+          }
+        } catch (e) {}
+        return 'https://gamex-43240.web.app';
+      }
+
+      function sendTelegramAlert(text, dedupKey) {
+        if (!GAMEX_NOTIFY_WORKER_URL || GAMEX_NOTIFY_WORKER_URL.indexOf('PUT_YOUR_') === 0 ||
+            !GAMEX_CLIENT_KEY || GAMEX_CLIENT_KEY.indexOf('PUT_') === 0) {
+          return Promise.resolve();
+        }
+        if (dedupKey) {
+          if (sentTelegramKeys.has(dedupKey)) return Promise.resolve();
+          sentTelegramKeys.add(dedupKey);
+        }
+        return fetch(GAMEX_NOTIFY_WORKER_URL, {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            'X-GAMEX-Key': GAMEX_CLIENT_KEY
+          },
+          body: JSON.stringify({
+            text: text,
+            chat_id: TELEGRAM_CHAT_ID,
+            storeUrl: getStoreUrl()
+          })
+        }).then(function (res) {
+          if (!res.ok) throw new Error('Telegram Worker HTTP ' + res.status);
+          return res.json();
+        }).catch(function (err) {
+          console.error('GAMEX Telegram notification failed:', err);
+          if (dedupKey) sentTelegramKeys.delete(dedupKey);
+        });
+      }
+
+      function notifyTelegramNewOrder(ord) {
+        if (!ord || !ord.id) return;
+        var storeUrl = getStoreUrl();
+        var msg =
+          '🛒 <b>طلب جديد في GAMEX</b>\n' +
+          '• رقم الطلب: <code>' + esc(ord.id) + '</code>\n' +
+          '• العميل: <b>' + esc(ord.userName || 'مستخدم') + '</b> (ID: <code>' + esc(ord.userId || '') + '</code>)\n' +
+          '• الباقة: <b>' + esc(ord.pkgName || ord.prodName || 'طلب') + '</b>\n' +
+          (ord.subCatName ? '• العنصر / القسم: <b>' + esc(ord.subCatName) + '</b>\n' : '') +
+          '• السعر: <b>' + Number(ord.price || 0).toFixed(2) + ' د.ل</b> (' + (ord.wallet === 'libyana' ? 'ليبيانا' : 'الأساسية') + ')\n' +
+          (ord.playerId ? '• Player ID: <code>' + esc(ord.playerId) + '</code>\n' : '') +
+          '🔗 <a href="' + esc(storeUrl) + '">افتح المتصفح لإتمام الطلب</a>';
+        sendTelegramAlert(msg, 'order-' + ord.id);
+      }
+
+      function notifyTelegramWalletReq(req) {
+        if (!req || !req.id) return;
+        var storeUrl = getStoreUrl();
+        var msg =
+          '💳 <b>طلب شحن محفظة في GAMEX</b>\n' +
+          '• رقم الطلب: <code>' + esc(req.id) + '</code>\n' +
+          '• المستخدم: <b>' + esc(req.userName || 'مستخدم') + '</b> (ID: <code>' + esc(req.userId || '') + '</code>)\n' +
+          '• المحفظة: <b>' + (req.wallet === 'libyana' ? 'محفظة ليبيانا' : 'المحفظة الأساسية') + '</b>\n' +
+          '• المبلغ: <b>+' + Number(req.amount || 0).toFixed(2) + ' د.ل</b>\n' +
+          '• الطريقة والمرجع: <code>' + esc(req.method || '') + '</code> — <code>' + esc(req.ref || '') + '</code>\n' +
+          '🔗 <a href="' + esc(storeUrl) + '">افتح المتصفح لمراجعة الشحن</a>';
+        sendTelegramAlert(msg, 'wreq-' + req.id);
+      }
+
+      function notifyTelegramNewUser(u) {
+        if (!u || !u.id) return;
+        var storeUrl = getStoreUrl();
+        var msg =
+          '📲 <b>طلب تفعيل حساب جديد في GAMEX</b>\n' +
+          '• الاسم: <b>' + esc(u.name || '') + '</b>\n' +
+          '• رقم الهاتف (واتساب): <code>' + esc(u.phone || '') + '</code>\n' +
+          '• رقم ID المستخدم: <code>' + esc(u.id) + '</code>\n' +
+          '• كود التفعيل (OTP): <code>' + esc(u.otpCode || '') + '</code>\n' +
+          '🔗 <a href="' + esc(storeUrl) + '">افتح لوحة الإدارة لإرسال الكود</a>';
+        sendTelegramAlert(msg, 'reg-' + u.id + '-' + (u.otpCode || ''));
+      }
+
+      function notifyTelegramPasswordReset(u) {
+        if (!u || !u.id) return;
+        var storeUrl = getStoreUrl();
+        var msg =
+          '🔑 <b>طلب استعادة كلمة مرور في GAMEX</b>\n' +
+          '• الاسم: <b>' + esc(u.name || '') + '</b>\n' +
+          '• رقم الهاتف: <code>' + esc(u.phone || '') + '</code>\n' +
+          '• رقم ID المستخدم: <code>' + esc(u.id) + '</code>\n' +
+          '• كود الاستعادة: <code>' + esc(u.resetCode || '') + '</code>\n' +
+          '🔗 <a href="' + esc(storeUrl) + '">افتح لوحة الإدارة لإرسال الكود</a>';
+        sendTelegramAlert(msg, 'reset-' + u.id + '-' + (u.resetCode || ''));
+      }
+
+      function notifyTelegramChat(chatMsg) {
+        if (!chatMsg || !chatMsg.id) return;
+        var storeUrl = getStoreUrl();
+        var msg =
+          '🎧 <b>رسالة دعم جديدة في GAMEX</b>\n' +
+          '• المستخدم: <b>' + esc(chatMsg.userName || 'مستخدم') + '</b> (ID: <code>' + esc(chatMsg.userId || '') + '</code>)\n' +
+          '• الرسالة: <b>' + esc(chatMsg.text || '') + '</b>\n' +
+          '🔗 <a href="' + esc(storeUrl) + '">افتح لوحة الإدارة للرد</a>';
+        sendTelegramAlert(msg, 'chat-' + chatMsg.id);
+      }
+
+      function notifyTelegramReview(ord, revText) {
+        if (!ord || !ord.id) return;
+        var storeUrl = getStoreUrl();
+        var msg =
+          '⭐ <b>مراجعة / شكوى جديدة من عميل في GAMEX</b>\n' +
+          '• رقم الطلب: <code>' + esc(ord.id) + '</code>\n' +
+          '• العميل: <b>' + esc(ord.userName || 'مستخدم') + '</b> (ID: <code>' + esc(ord.userId || '') + '</code>)\n' +
+          '• الباقة: <b>' + esc(ord.pkgName || ord.prodName || '') + '</b>\n' +
+          '• نص المراجعة / الشكوى: <b>' + esc(revText || '') + '</b>\n' +
+          '🔗 <a href="' + esc(storeUrl) + '">افتح لوحة الإدارة للمتابعة</a>';
+        sendTelegramAlert(msg, 'rev-' + ord.id + '-' + encodeURIComponent(String(revText || '').slice(0, 24)));
+      }
+
+      function calcDiscounted(basePrice, discountPct) {
+        var p = Number(basePrice || 0);
+        var d = Math.min(95, Math.max(0, Number(discountPct || 0)));
+        if (d <= 0) return { hasDiscount: false, discount: 0, oldPrice: p, finalPrice: p };
+        var finalP = Number((p * (1 - d / 100)).toFixed(2));
+        return { hasDiscount: true, discount: d, oldPrice: p, finalPrice: finalP };
+      }
+
+      function isZMaint(p) { return !!(p && p.section === 'z' && p.maintenance); }
+
+      function getAllPackagesFlat() {
+        var out = [];
+        (state.products || []).forEach(function (p) {
+          (p.packages || []).forEach(function (k) {
+            out.push({
+              key: p.id + '::' + k.id,
+              prodId: p.id,
+              prodName: p.name,
+              pkgId: k.id,
+              pkgName: k.name,
+              mainPrice: k.mainPrice,
+              libPrice: k.libPrice
+            });
+          });
+        });
+        return out;
+      }
+
+      function getPackagesForSubCat(prod, sc) {
+        var allPkgs = prod.packages || [];
+        var assignedKeys = Array.isArray(sc.assignedPkgKeys) ? sc.assignedPkgKeys : [];
+        if (assignedKeys.length > 0) {
+          var matched = [];
+          assignedKeys.forEach(function (fullKey) {
+            var parts = String(fullKey).split('::');
+            var srcProd = state.products.find(function (x) { return x.id === parts[0]; }) || prod;
+            var srcPkg = (srcProd.packages || []).find(function (x) { return x.id === parts[1]; });
+            if (srcPkg) matched.push({ prod: srcProd, pkg: srcPkg });
+          });
+          return matched;
+        }
+        return allPkgs.filter(function (k) {
+          return k.subCatId === sc.id || (!k.subCatId && (prod.subCategories || [])[0] && (prod.subCategories || [])[0].id === sc.id);
+        }).map(function (k) { return { prod: prod, pkg: k }; });
+      }
+
+      function wrenchesSVG(size) {
+        var s = size || 22;
+        return '<svg width="' + s + '" height="' + s + '" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">' +
+          '<path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/>' +
+          '<path d="m9.3 6.3-1.6 1.6-3.77-3.77a6 6 0 0 0 7.94 7.94l1.4-1.4"/>' +
+        '</svg>';
+      }
+
+      function logoSVG(size) {
+        var s = size || 36;
+        return '<svg width="' + s + '" height="' + s + '" viewBox="0 0 64 64" fill="none">' +
+          '<rect x="2" y="2" width="60" height="60" rx="18" fill="#1d4ed8"/>' +
+          '<rect x="4" y="4" width="56" height="56" rx="16" stroke="rgba(255,255,255,0.38)" stroke-width="1.5"/>' +
+          '<path d="M30 22.5H20.5C16.9 22.5 14 25.4 14 29V35C14 38.6 16.9 41.5 20.5 41.5H29.5V32.5H23" stroke="#FFFFFF" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"/>' +
+          '<path d="M49 22.5H37.5V41.5H49M37.5 32H47" stroke="#FFFFFF" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"/>' +
+          '<circle cx="51" cy="14" r="3" fill="#93c5fd"/>' +
+        '</svg>';
+      }
+
+      function navIconSVG(type) {
+        if (type === 'home') return '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V19a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V9.5"/><path d="M9.5 20v-6h5v6"/></svg>';
+        if (type === 'wallet') return '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="3"/><path d="M16 12h.01"/><path d="M2 10h20"/></svg>';
+        if (type === 'orders') return '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><path d="m3.3 7 8.7 5 8.7-5"/><path d="M12 22V12"/></svg>';
+        return '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M20 21a8 8 0 0 0-16 0"/></svg>';
+      }
+
+      function whatsappIconSVG(size) {
+        var s = size || 24;
+        return '<svg width="' + s + '" height="' + s + '" viewBox="0 0 32 32" fill="none"><path d="M16 3C8.82 3 3 8.82 3 16c0 2.48.7 4.88 2.02 6.96L3.6 28.4l5.6-1.39A12.93 12.93 0 0 0 16 29c7.18 0 13-5.82 13-13S23.18 3 16 3Z" stroke="#FFFFFF" stroke-width="2.4" stroke-linejoin="round"/><path d="M12.2 10.6c-.3-.65-.62-.66-.9-.68h-.77c-.27 0-.7.1-1.07.5-.37.4-1.4 1.37-1.4 3.34s1.43 3.87 1.63 4.14c.2.27 2.77 4.42 6.83 6.02 3.38 1.33 4.07 1.07 4.8 1 .73-.07 2.37-.97 2.7-1.9.33-.93.33-1.73.23-1.9-.1-.17-.37-.27-.77-.47-.4-.2-2.37-1.17-2.73-1.3-.37-.13-.63-.2-.9.2-.27.4-1.03 1.3-1.27 1.57-.23.27-.47.3-.87.1-.4-.2-1.69-.62-3.22-1.98-1.19-1.06-2-2.37-2.23-2.77-.23-.4-.02-.62.18-.82.18-.18.4-.47.6-.7.2-.23.27-.4.4-.67.13-.27.07-.5-.03-.7-.1-.2-.87-2.16-1.22-2.95Z" fill="#FFFFFF"/></svg>';
+      }
+
+      function telegramIconSVG(size) {
+        var s = size || 24;
+        return '<svg width="' + s + '" height="' + s + '" viewBox="0 0 32 32" fill="none"><path d="M27.6 5.6 4.2 14.7c-1.6.64-1.59 1.53-.29 1.93l6 1.87 13.9-8.76c.66-.4 1.26-.18.76.26L13.3 20.16l-.41 6.18c.61 0 .88-.28 1.22-.61l2.93-2.85 6.1 4.5c1.12.62 1.93.3 2.21-1.04l4-18.85c.41-1.64-.63-2.38-1.75-1.89Z" fill="#FFFFFF"/></svg>';
+      }
+
+      var audioCtx = null;
+      function beep(role) {
+        try {
+          if (state.sound === false) return;
+          var Ctx = window.AudioContext || window.webkitAudioContext;
+          if (!Ctx) return;
+          if (!audioCtx) audioCtx = new Ctx();
+          if (audioCtx.state === 'suspended') audioCtx.resume();
+          var t = audioCtx.currentTime;
+          var freqs = role === 'admin' ? [660, 880, 1175] : [523, 659, 784, 1046];
+          for (var i = 0; i < freqs.length; i++) {
+            var o = audioCtx.createOscillator();
+            var g = audioCtx.createGain();
+            o.type = role === 'admin' ? 'triangle' : 'sine';
+            o.frequency.setValueAtTime(freqs[i], t + i * 0.08);
+            g.gain.setValueAtTime(0.001, t + i * 0.08);
+            g.gain.exponentialRampToValueAtTime(0.14, t + i * 0.08 + 0.02);
+            g.gain.exponentialRampToValueAtTime(0.001, t + i * 0.08 + 0.22);
+            o.connect(g);
+            g.connect(audioCtx.destination);
+            o.start(t + i * 0.08);
+            o.stop(t + i * 0.08 + 0.24);
+          }
+        } catch (e) {}
+      }
+
+      function canPushNotify() {
+        return typeof window !== 'undefined' && 'Notification' in window && Notification.permission === 'granted';
+      }
+
+      function requestBrowserNotifyPermission(showToast) {
+        if (typeof window === 'undefined' || !('Notification' in window)) {
+          if (showToast) toast('هذا المتصفح لا يدعم إشعارات النظام، سيتم استخدام الصوت والتنبيه الداخلي', 'warn');
+          return;
+        }
+        if (Notification.permission === 'granted') {
+          if (showToast) toast('إشعارات المتصفح مفعّلة بالفعل ✅', 'ok');
+          return;
+        }
+        if (Notification.permission === 'denied') {
+          if (showToast) toast('الإشعارات محظورة من المتصفح؛ فعّلها من إعدادات الموقع', 'warn');
+          return;
+        }
+        try {
+          Notification.requestPermission().then(function (perm) {
+            if (showToast) {
+              if (perm === 'granted') toast('تم تفعيل إشعارات المتصفح بنجاح 🔔', 'ok');
+              else toast('لم يتم منح إذن الإشعارات، سيعمل التنبيه الصوتي داخل التطبيق', 'warn');
+            }
+            render();
+          }).catch(function () {});
+        } catch (e) {}
+      }
+
+      function fireBrowserNotify(title, body, tag, role) {
+        beep(role || 'user');
+        if (!canPushNotify()) return;
+        try {
+          if ('serviceWorker' in navigator && navigator.serviceWorker.ready) {
+            navigator.serviceWorker.ready.then(function (reg) {
+              reg.showNotification(title, {
+                body: body,
+                tag: tag || ('gamex-' + Date.now()),
+                renotify: true,
+                vibrate: [200, 100, 200],
+                silent: state.sound === false
+              });
+            }).catch(function () {
+              var n = new Notification(title, { body: body, tag: tag || ('gamex-' + Date.now()), renotify: true, silent: state.sound === false });
+              n.onclick = function () { try { window.focus(); } catch (e) {} n.close(); };
+            });
+          } else {
+            var n = new Notification(title, { body: body, tag: tag || ('gamex-' + Date.now()), renotify: true, silent: state.sound === false });
+            n.onclick = function () { try { window.focus(); } catch (e) {} n.close(); };
+          }
+        } catch (e) {}
+      }
+
+      function waLink(phone, text) {
+        var clean = String(phone || '').replace(/[^0-9]/g, '');
+        if (clean.indexOf('0') === 0) clean = '218' + clean.slice(1);
+        return 'https://wa.me/' + clean + (text ? '?text=' + encodeURIComponent(text) : '');
+      }
+
+      function defaultState() {
+        var now = Date.now();
+        return {
+          dark: false, sound: true, usdRate: 6.85,
+          zWheelPrizes: [
+            { id: 'zw1', name: 'خصم 5%', weight: 40 },
+            { id: 'zw2', name: 'خصم 10%', weight: 30 },
+            { id: 'zw3', name: 'رصيد 1 د.ل', weight: 20 },
+            { id: 'zw4', name: 'هدية مفاجأة', weight: 10 }
+          ],
+          view: 'login', authMode: 'login', tab: 'home', adminTab: 'orders', orderFilter: 'all', zFilter: 'ALL',
+          homeCat: 'الكل', search: '', adminUserSearch: '', wallet: 'main', userId: null, otpUserId: null,
+          homeSlide: 0, zSlide: 0, waChannel: 'https://whatsapp.com', tgChannel: 'https://t.me',
+          users: [], nameReqs: [],
+          homeAds: [
+            { id: 'ha1', title: 'شحن الألعاب والبطاقات الرقمية بأسرع وقت', sub: 'تسليم فوري للأكواد وشحن خلال 5 دقائق فقط', badge: 'GAMEX الرسمي', img: '', link: '', showOrderBtn: true, btnText: 'اطلب الآن' },
+            { id: 'ha2', title: 'ادفع بـ بايننس أو رن باي أو رصيد ليبيانا', sub: 'أسعار مزدوجة تناسب محفظتك المفضلة', badge: 'دفع مرن', img: '', link: '', showOrderBtn: false, btnText: 'اطلب الآن' }
+          ],
+          zAds: [
+            { id: 'za1', title: 'قسم Z الحصري — باقات ROOT و IOS', sub: 'تصفح أقوى الباقات الحصرية والتفعيل الفوري', badge: 'قسم Z', img: '', link: '', showOrderBtn: true, btnText: 'اطلب الآن' },
+            { id: 'za2', title: 'تحديثات مستمرة ودعم فني مباشر 24/7', sub: 'اختر ROOT أو IOS وابدأ فوراً', badge: 'Z VIP', img: '', link: '', showOrderBtn: false, btnText: 'اطلب الآن' }
+          ],
+          products: [
+            {
+              id: 'p_cards_store', section: 'home', zType: null, maintenance: false, maintDesc: '',
+              name: 'متجر كروت', category: 'البطاقات',
+              desc: 'اشحن ألعابك وبطاقاتك الرقمية بكل سهولة وسرعة: ألعاب، اتصالات، منصات تعليمية، وخدمات.',
+              img: '',
+              subCategories: [
+                { id: 'sc_games', name: 'ألعاب', ribbon: 'ألعاب', img: '', assignedPkgKeys: ['p_ff::k_ff1', 'p_ff::k_ff2', 'p1::k1', 'p1::k2'] },
+                { id: 'sc_telecom', name: 'اتصالات', ribbon: 'اتصالات', img: '', assignedPkgKeys: [] },
+                { id: 'sc_edu', name: 'منصات تعليمية', ribbon: 'تعليمي', img: '', assignedPkgKeys: [] },
+                { id: 'sc_services', name: 'خدمات', ribbon: 'خدمات', img: '', assignedPkgKeys: ['p2::k3', 'p2::k4'] }
+              ],
+              packages: []
+            },
+            {
+              id: 'p_ff', section: 'home', zType: null, maintenance: false, maintDesc: '',
+              name: 'فري فاير (Free Fire)', category: 'الألعاب',
+              desc: 'شحن جواهر فري فاير المباشر والأكواد والعروض المميزة.',
+              img: '',
+              subCategories: [
+                { id: 'ff_id', name: 'نشحنها لك', ribbon: 'FREE FIRE', img: '', assignedPkgKeys: ['p_ff::k_ff1', 'p_ff::k_ff2'] },
+                { id: 'ff_codes', name: 'أكواد فري فاير', ribbon: 'FREE FIRE', img: '', assignedPkgKeys: ['p_ff::k_ff3'] },
+                { id: 'ff_offers', name: 'عروض فري فاير', ribbon: 'FREE FIRE', img: '', assignedPkgKeys: ['p_ff::k_ff4'] }
+              ],
+              packages: [
+                { id: 'k_ff1', subCatId: 'ff_id', name: '110 جوهرة (شحن ID)', desc: 'يصل الشحن مباشرة إلى حسابك عبر رقم اللاعب (Player ID) خلال 5 دقائق.', img: '', mainPrice: 7.5, libPrice: 9.0, discount: 0, mode: 'id_topup', duration: 'خلال 5 دقائق', stock: 50, codes: [] },
+                { id: 'k_ff2', subCatId: 'ff_id', name: '231 جوهرة (شحن ID)', desc: 'شحن فوري ومضمون لحساب فري فاير عبر معرف اللاعب.', img: '', mainPrice: 15.0, libPrice: 17.5, discount: 0, mode: 'id_topup', duration: 'خلال 5 دقائق', stock: 40, codes: [] },
+                { id: 'k_ff3', subCatId: 'ff_codes', name: 'كود 100 جوهرة فوري', desc: 'كود شحن رسمي يظهر لك فوراً بعد إتمام عملية الدفع.', img: '', mainPrice: 7.0, libPrice: 8.5, discount: 0, mode: 'auto_code', duration: 'فوري (5 ثوانٍ)', stock: 15, codes: [] },
+                { id: 'k_ff4', subCatId: 'ff_offers', name: 'عرض العضوية الأسبوعية', desc: 'عرض خاص بالعضوية الأسبوعية مع مكافآت جواهر يومية.', img: '', mainPrice: 13.5, libPrice: 16.0, discount: 10, mode: 'support_code', duration: '7 أيام', stock: 20, codes: [] }
+              ]
+            }
+          ],
+          orders: [],
+          walletReqs: [],
+          notifs: [
+            { id: 'n1', target: 'ALL', title: 'مرحباً بك في متجر GAMEX (GE)', body: 'جميع البطاقات والباقات جاهزة للشحن الفوري ومراجعة الطلبات خلال 24 ساعة.', createdAt: now, readBy: [] }
+          ],
+          chats: []
+        };
+      }
+
+      var state = (function () {
+        var d = defaultState();
+        try {
+          var raw = getItem(STORE_KEY);
+          if (!raw) return d;
+          var obj = JSON.parse(raw);
+          if (!obj || typeof obj !== 'object') return d;
+          var m = Object.assign({}, d, obj);
+          if (!Array.isArray(m.users)) m.users = [];
+          if (!Array.isArray(m.products)) m.products = d.products;
+          if (!Array.isArray(m.homeAds)) m.homeAds = d.homeAds;
+          if (!Array.isArray(m.zAds)) m.zAds = d.zAds;
+          if (!Array.isArray(m.orders)) m.orders = [];
+          if (!Array.isArray(m.walletReqs)) m.walletReqs = [];
+          if (!Array.isArray(m.notifs)) m.notifs = d.notifs;
+          if (!Array.isArray(m.chats)) m.chats = [];
+          if (!Array.isArray(m.zWheelPrizes) || !m.zWheelPrizes.length) m.zWheelPrizes = d.zWheelPrizes;
+          if (!Array.isArray(m.nameReqs)) m.nameReqs = [];
+          return m;
+        } catch (e) { return d; }
+      })();
+
+      function seedBaselinesFromState() {
+        (state.orders || []).forEach(function (o) { if (o && o.id) { seenOrderIds.add(o.id); sentTelegramKeys.add('order-' + o.id); } });
+        (state.walletReqs || []).forEach(function (r) { if (r && r.id) { seenWalletReqIds.add(r.id); sentTelegramKeys.add('wreq-' + r.id); } });
+        (state.users || []).forEach(function (u) {
+          if (u && u.id) {
+            if (!u.verified && u.otpCode) sentTelegramKeys.add('reg-' + u.id + '-' + u.otpCode);
+            if (u.resetCode) sentTelegramKeys.add('reset-' + u.id + '-' + u.resetCode);
+          }
+        });
+        (state.notifs || []).forEach(function (n) { if (n && n.id) seenNotifIds.add(n.id); });
+        (state.chats || []).forEach(function (c) { if (c && c.id) { seenChatIds.add(c.id); sentTelegramKeys.add('chat-' + c.id); } });
+        baselineReady.orders = true;
+        baselineReady.walletReqs = true;
+        baselineReady.notifs = true;
+        baselineReady.chats = true;
+      }
+      seedBaselinesFromState();
+
+      var cloud = {
+        status: 'local', errorMsg: '', db: null, auth: null, fbUser: null,
+        appId: typeof __app_id !== 'undefined' ? __app_id : 'gamex-ge-store',
+        unsubs: [],
+        hydrated: { users: false, products: false, orders: false, walletReqs: false, notifs: false, chats: false, nameReqs: false, settings: false }
+      };
+
+      function resolveFirebaseConfig() {
+        try {
+          if (typeof __firebase_config !== 'undefined' && __firebase_config) {
+            return typeof __firebase_config === 'string' ? JSON.parse(__firebase_config) : __firebase_config;
+          }
+        } catch (e) {}
+        try {
+          var savedCfg = getItem(FB_CFG_KEY);
+          if (savedCfg) {
+            var parsed = JSON.parse(savedCfg);
+            if (parsed && parsed.apiKey && parsed.projectId) return parsed;
+          }
+        } catch (e) {}
+        if (FIREBASE_CONFIG && FIREBASE_CONFIG.apiKey) return FIREBASE_CONFIG;
+        return null;
+      }
+
+      function pubCol(colName) { return collection(cloud.db, 'artifacts', cloud.appId, 'public', 'data', colName); }
+      function pubDoc(colName, docId) { return doc(cloud.db, 'artifacts', cloud.appId, 'public', 'data', colName, String(docId)); }
+      function cloudReady() { return cloud.status === 'connected' && cloud.db && cloud.fbUser; }
+      function saveLocalOnly() { try { setItem(STORE_KEY, JSON.stringify(state)); } catch (e) {} }
+
+      function syncSettingsCloud() {
+        if (!cloudReady()) return;
+        setDoc(pubDoc('settings', 'global'), {
+          usdRate: Number(state.usdRate || 6.85),
+          waChannel: state.waChannel || 'https://whatsapp.com',
+          tgChannel: state.tgChannel || 'https://t.me',
+          homeAds: state.homeAds || [],
+          zAds: state.zAds || [],
+          updatedAt: Date.now()
+        }, { merge: true }).catch(function (err) { console.warn('Settings sync error:', err); });
+      }
+
+      function syncDocCloud(colName, item) {
+        if (!cloudReady() || !item || !item.id) return;
+        var clean = JSON.parse(JSON.stringify(item));
+        setDoc(pubDoc(colName, item.id), clean, { merge: true }).catch(function (err) {
+          console.warn('Cloud sync error (' + colName + '):', err);
+          if (err && err.code === 'permission-denied') {
+            toast('تنبيه: صلاحيات Firestore تمنع الحفظ السحابي، تم الحفظ محلياً', 'warn');
+          }
+        });
+      }
+
+      function deleteDocCloud(colName, docId) {
+        if (!cloudReady() || !docId) return;
+        deleteDoc(pubDoc(colName, docId)).catch(function () {});
+      }
+
+      function pushFullSeedToCloud() {
+        if (!cloudReady()) return;
+        syncSettingsCloud();
+        (state.users || []).forEach(function (u) { syncDocCloud('users', u); });
+        (state.products || []).forEach(function (p) { syncDocCloud('products', p); });
+        (state.orders || []).forEach(function (o) { syncDocCloud('orders', o); });
+        (state.walletReqs || []).forEach(function (r) { syncDocCloud('walletReqs', r); });
+        (state.notifs || []).forEach(function (n) { syncDocCloud('notifs', n); });
+        (state.chats || []).forEach(function (c) { syncDocCloud('chats', c); });
+        (state.nameReqs || []).forEach(function (nr) { syncDocCloud('nameReqs', nr); });
+      }
+
+      function save(syncTarget) {
+        saveLocalOnly();
+        if (!cloudReady() || !syncTarget) return;
+        if (syncTarget === 'settings') syncSettingsCloud();
+        else if (syncTarget.col && syncTarget.item) syncDocCloud(syncTarget.col, syncTarget.item);
+        else if (syncTarget.delCol && syncTarget.delId) deleteDocCloud(syncTarget.delCol, syncTarget.delId);
+        else if (syncTarget === 'all') pushFullSeedToCloud();
+      }
+
+      function cleanupCloudListeners() {
+        cloud.unsubs.forEach(function (fn) { try { if (typeof fn === 'function') fn(); } catch (e) {} });
+        cloud.unsubs = [];
+      }
+
+      async function initFirebaseCloud() {
+        var cfg = resolveFirebaseConfig();
+        if (!cfg) { cloud.status = 'local'; cloud.errorMsg = ''; if (state.view === 'admin') render(); return; }
+        cloud.status = 'connecting'; cloud.errorMsg = '';
+        if (state.view === 'admin') render();
+        try {
+          cleanupCloudListeners();
+          var existing = getApps();
+          for (var i = 0; i < existing.length; i++) await deleteApp(existing[i]);
+          var app = initializeApp(cfg);
+          cloud.auth = getAuth(app);
+          cloud.db = getFirestore(app);
+          if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) await signInWithCustomToken(cloud.auth, __initial_auth_token);
+          else await signInAnonymously(cloud.auth);
+          cloud.fbUser = cloud.auth.currentUser;
+          if (!cloud.fbUser) { cloud.status = 'error'; cloud.errorMsg = 'تعذر إتمام المصادقة'; if (state.view === 'admin') render(); return; }
+          cloud.status = 'connected';
+          attachCloudListeners();
+          if (state.view === 'admin') render();
+        } catch (err) {
+          cloud.status = 'error';
+          cloud.errorMsg = (err && err.message) ? err.message : 'خطأ في الاتصال';
+          if (state.view === 'admin') render();
+        }
+      }
+
+      function attachCloudListeners() {
+        if (!cloudReady()) return;
+        var uUsers = onSnapshot(pubCol('users'), function (snap) {
+          if (snap.empty) {
+            if (!cloud.hydrated.users) { cloud.hydrated.users = true; (state.users || []).forEach(function (u) { syncDocCloud('users', u); }); }
+            return;
+          }
+          cloud.hydrated.users = true;
+          var arr = [];
+          snap.forEach(function (d) { arr.push(d.data()); });
+          arr.sort(function (a, b) { return Number(b.createdAt || 0) - Number(a.createdAt || 0); });
+          state.users = arr;
+          saveLocalOnly();
+          render();
+        }, function () {});
+        cloud.unsubs.push(uUsers);
+      }
+
+      function esc(s) {
+        if (s === null || s === undefined) return '';
+        return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+      }
+
+      function safeUrl(u) {
+        var s = String(u || '').trim();
+        if (!s) return '';
+        return /^https?:\/\//i.test(s) ? s : 'https://' + s;
+      }
+
+      function pad2(n) { return n < 10 ? '0' + n : String(n); }
+      function countdown(endTs) {
+        var rem = Math.max(0, Math.floor((Number(endTs) - Date.now()) / 1000));
+        return pad2(Math.floor(rem / 60)) + ':' + pad2(rem % 60);
+      }
+
+      function toast(msg, kind) {
+        var el = document.getElementById('toasts');
+        if (!el) return;
+        var bg = kind === 'ok' ? '#059669' : kind === 'err' ? '#e11d48' : kind === 'warn' ? '#d97706' : '#1d4ed8';
+        el.innerHTML = '<div class="toast" style="background:' + bg + ';"><span>' + esc(msg) + '</span><button data-act="close-toast" style="background:none;border:none;color:#fff;font-weight:900;cursor:pointer;">✕</button></div>';
+        clearTimeout(window._tTimer);
+        window._tTimer = setTimeout(function () { if (el) el.innerHTML = ''; }, 3500);
+      }
+
+      function openModal(html, extraClass) {
+        var m = document.getElementById('modals');
+        if (m) m.innerHTML = '<div class="modal-bg" data-act="close-bg"><div class="modal-card ' + (extraClass || '') + '">' + html + '</div></div>';
+      }
+      function closeModal() { var m = document.getElementById('modals'); if (m) m.innerHTML = ''; }
+      function curUser() { return state.userId ? state.users.find(function (u) { return u.id === state.userId; }) || null : null; }
+      function applyClasses() {
+        document.body.classList.toggle('dark', !!state.dark);
+        document.body.classList.toggle('libyana-mode', state.view === 'user' && state.wallet === 'libyana');
+      }
+      function nextUserId() {
+        var maxId = 1000;
+        state.users.forEach(function (u) { var n = parseInt(u.id, 10); if (!isNaN(n) && n > maxId) maxId = n; });
+        return String(maxId + 1);
+      }
+
+      function viewLogin() {
+        var isLog = state.authMode !== 'register';
+        return '<div class="p5 col between" style="min-height:100vh;"><div>' +
+          '<div class="row between mb4"><button data-act="toggle-dark" class="icon-btn">' + (state.dark ? '☀️' : '🌙') + '</button><button data-act="open-admin-login" class="btn btn-sec btn-sm">🛡️ دخول الإدارة</button></div>' +
+          '<div class="tc mt2 mb4"><div style="display:inline-flex;">' + logoSVG(72) + '</div><h1 class="xl black mt2" style="color:var(--blue-bright);letter-spacing:1px;">GAMEX</h1><p class="xs mt1" style="color:var(--text-sub);">متجر الشحن الفوري والبطاقات الرقمية</p></div>' +
+          '<div class="card"><div class="row g2 mb4"><button data-act="auth-mode" data-val="login" class="btn flex1 ' + (isLog ? 'btn-blue' : 'btn-sec') + '">تسجيل الدخول</button><button data-act="auth-mode" data-val="register" class="btn flex1 ' + (!isLog ? 'btn-blue' : 'btn-sec') + '">إنشاء حساب جديد</button></div>' +
+          (isLog
+            ? '<form id="f-login"><div class="field"><label class="label">رقم الهاتف</label><input id="l-phone" type="tel" class="input" placeholder="09XXXXXXXX" required dir="ltr" /></div><div class="field"><label class="label">كلمة المرور</label><input id="l-pass" type="password" class="input" placeholder="••••••••" required /></div><button type="submit" class="btn btn-blue w100 mt1">دخول إلى التطبيق</button></form>'
+            : '<form id="f-reg"><div class="field"><label class="label">الاسم الكامل</label><input id="r-name" type="text" class="input" placeholder="أدخل اسمك الكامل" required /></div><div class="field"><label class="label">رقم الهاتف (واتساب)</label><input id="r-phone" type="tel" class="input" placeholder="09XXXXXXXX" required dir="ltr" /></div><div class="field"><label class="label">كلمة المرور</label><input id="r-pass" type="password" class="input" placeholder="اختر كلمة مرور قوية" required /></div><button type="submit" class="btn btn-blue w100 mt2">إنشاء حساب وطلب كود واتساب</button></form>') +
+          '</div></div><div class="copy-footer">جميع الحقوق محفوظة © 2026 / 2027 - GAMEX</div></div>';
+      }
+
+      function viewOtp() {
+        var u = state.users.find(function (x) { return x.id === state.otpUserId; });
+        if (!u) { state.view = 'login'; saveLocalOnly(); return viewLogin(); }
+        var exp = u.otpExp || (Date.now() + TEN_MIN);
+        return '<div class="p5 col between" style="min-height:100vh;"><div><button data-act="back-login" class="btn btn-sec btn-sm mb4">→ رجوع لتسجيل الدخول</button><div class="card tc"><div style="display:inline-flex;">' + logoSVG(58) + '</div><h2 class="lg black mt2">تفعيل الحساب عبر واتساب</h2><p class="xs mt1" style="color:var(--text-sub);">أهلاً <strong>' + esc(u.name) + '</strong>، وصل إشعار للإدارة لإرسال الكود إلى رقمك: <strong dir="ltr">' + esc(u.phone) + '</strong></p><div class="card-soft mt3"><span class="badge b-amber">⏱️ <strong data-end="' + exp + '" dir="ltr">' + countdown(exp) + '</strong></span></div><form id="f-otp" class="mt4"><div class="field"><label class="label tc">أدخل كود التفعيل (6 أرقام)</label><input id="o-code" type="text" maxlength="6" required class="input tc lg black" placeholder="000000" dir="ltr" style="letter-spacing:6px;" /></div><button type="submit" class="btn btn-blue w100">تأكيد الكود وحفظ الحساب</button></form></div></div><div class="copy-footer">جميع الحقوق محفوظة © 2026 / 2027 - GAMEX</div></div>';
+      }
+
+      function viewUser() {
+        var user = curUser();
+        if (!user) { state.view = 'login'; saveLocalOnly(); return viewLogin(); }
+        return '<header class="topbar"><div class="row g2">' + logoSVG(32) + '<strong>' + esc(user.name) + '</strong></div><button data-act="logout" class="btn btn-red btn-sm">خروج</button></header><main class="main-area"><div class="card tc"><h2 class="lg black">مرحباً بك في GAMEX</h2><p class="xs mt2">ID: ' + esc(user.id) + '</p></div></main>';
+      }
+
+      function viewAdmin() {
+        return '<header class="topbar"><div class="row g2">' + logoSVG(32) + '<strong>لوحة إدارة GAMEX</strong></div><button data-act="logout" class="btn btn-red btn-sm">خروج</button></header><main class="main-area"><div class="card"><div class="sm black mb2">المستخدمون (' + state.users.length + ')</div>' +
+          state.users.map(function (u) {
+            return '<div class="card-soft mb2 row between"><div class="xs"><strong>' + esc(u.name) + '</strong> — ' + esc(u.phone) + ' (OTP: <code>' + esc(u.otpCode || '') + '</code>)</div>' +
+              (!u.verified ? '<button data-act="verify-u" data-uid="' + esc(u.id) + '" class="btn btn-blue btn-sm">تفعيل</button>' : '<span class="badge b-green">مفعّل</span>') + '</div>';
+          }).join('') + '</div></main>';
+      }
+
+      document.addEventListener('click', function (e) {
+        var b = e.target.closest('[data-act]');
+        if (!b) return;
+        var a = b.getAttribute('data-act');
+        if (a === 'close-toast') { var t = document.getElementById('toasts'); if (t) t.innerHTML = ''; }
+        else if (a === 'close-modal') closeModal();
+        else if (a === 'close-bg') { if (e.target === b) closeModal(); }
+        else if (a === 'toggle-dark') { state.dark = !state.dark; saveLocalOnly(); render(); }
+        else if (a === 'auth-mode') { state.authMode = b.getAttribute('data-val'); render(); }
+        else if (a === 'back-login') { state.view = 'login'; saveLocalOnly(); render(); }
+        else if (a === 'logout') { state.userId = null; state.view = 'login'; saveLocalOnly(); render(); }
+        else if (a === 'open-admin-login') {
+          openModal('<div class="p4 row between" style="background:#1d4ed8;color:#fff;"><strong>دخول الإدارة</strong><button data-act="close-modal" style="background:none;border:none;color:#fff;font-size:18px;cursor:pointer;">✕</button></div><div class="modal-body"><form id="f-admin-login"><div class="field"><label class="label">رقم الهاتف</label><input id="adm-ph" type="tel" class="input" required dir="ltr" /></div><div class="field"><label class="label">الرمز السري</label><input id="adm-pw" type="password" class="input" required /></div><button type="submit" class="btn btn-blue w100">دخول</button></form></div>');
+        }
+        else if (a === 'verify-u') {
+          var u = state.users.find(function (x) { return x.id === b.getAttribute('data-uid'); });
+          if (u) { u.verified = true; u.otpExp = null; save({ col: 'users', item: u }); toast('تم تفعيل حساب ' + u.name, 'ok'); render(); }
+        }
+      });
+
+      document.addEventListener('submit', function (e) {
+        var f = e.target;
+        if (!f || !f.id) return;
+        e.preventDefault();
+
+        if (f.id === 'f-reg') {
+          var nm = document.getElementById('r-name').value.trim();
+          var ph2 = normalizePhone(document.getElementById('r-phone').value);
+          var pw2 = document.getElementById('r-pass').value;
+          if (!nm || !ph2 || !pw2) return toast('يرجى تعبئة جميع الحقول', 'err');
+          if (state.users.some(function (x) { return normalizePhone(x.phone) === ph2; })) {
+            return toast('رقم الهاتف مسجل مسبقاً', 'err');
+          }
+          var otpCode = String(Math.floor(100000 + Math.random() * 900000));
+          var nu = {
+            id: nextUserId(), name: nm, phone: ph2, pass: pw2,
+            mainBal: 0, libyanaBal: 0, verified: false,
+            otpCode: otpCode, otpExp: Date.now() + TEN_MIN,
+            resetCode: null, resetExp: null,
+            avatar: '', createdAt: Date.now()
+          };
+          state.users.unshift(nu);
+          state.otpUserId = nu.id;
+          state.view = 'otp';
+          save({ col: 'users', item: nu });
+          notifyTelegramNewUser(nu);
+          fireBrowserNotify('طلب تفعيل حساب جديد (' + nm + ')', 'رقم الهاتف: ' + ph2 + ' — كود التفعيل: ' + otpCode, 'reg-' + nu.id, 'admin');
+          toast('تم إنشاء الحساب! كود التفعيل أُرسل للإدارة وتيليجرام', 'info');
+          render();
+        }
+        else if (f.id === 'f-login') {
+          var ph = normalizePhone(document.getElementById('l-phone').value);
+          var pw = document.getElementById('l-pass').value;
+          var u = state.users.find(function (x) { return normalizePhone(x.phone) === ph && x.pass === pw; });
+          if (!u) return toast('رقم الهاتف أو كلمة المرور غير صحيحة', 'err');
+          if (!u.verified) {
+            state.otpUserId = u.id; state.view = 'otp'; saveLocalOnly();
+            toast('حسابك بانتظار كود التفعيل من الإدارة', 'warn');
+            render(); return;
+          }
+          state.userId = u.id; state.view = 'user'; state.tab = 'home'; saveLocalOnly();
+          beep('user'); toast('أهلاً بك ' + u.name + ' في GAMEX!', 'ok'); render();
+        }
+        else if (f.id === 'f-otp') {
+          var uo = state.users.find(function (x) { return x.id === state.otpUserId; });
+          var cd = document.getElementById('o-code').value.trim();
+          if (uo && uo.otpCode === cd) {
+            uo.verified = true; uo.otpExp = null;
+            state.userId = uo.id; state.view = 'user'; state.tab = 'home';
+            save({ col: 'users', item: uo });
+            beep('user'); toast('تم تفعيل حسابك بنجاح!', 'ok'); render();
+          } else toast('كود التفعيل غير صحيح!', 'err');
+        }
+        else if (f.id === 'f-admin-login') {
+          var aph = normalizePhone(document.getElementById('adm-ph').value);
+          var apw = document.getElementById('adm-pw').value;
+          if (aph === ADMIN_PHONE && apw === ADMIN_PASS) {
+            closeModal(); state.view = 'admin'; state.adminTab = 'orders'; saveLocalOnly();
+            beep('admin'); toast('مرحباً بك في لوحة إدارة GAMEX', 'ok'); render();
+          } else toast('بيانات دخول الإدارة غير صحيحة', 'err');
+        }
+      });
+
+      function render() {
+        applyClasses();
+        var app = document.getElementById('app');
+        if (!app) return;
+        if (state.view === 'admin') app.innerHTML = viewAdmin();
+        else if (state.view === 'otp') app.innerHTML = viewOtp();
+        else if (state.view === 'user' && curUser()) app.innerHTML = viewUser();
+        else { state.view = 'login'; app.innerHTML = viewLogin(); }
+      }
+
+      render();
+      initFirebaseCloud();
+    })();
+  </script>
+</body>
+</html>
